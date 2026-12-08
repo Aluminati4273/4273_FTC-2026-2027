@@ -41,9 +41,17 @@ public class MainDrive extends OpMode{
 
         //intake temparary code
         intake.intake(gamepad1.a);
+        
+        if(gamepad1.a && gamepad1.b && gamepad1.x && gamepad1.y){
+            launch.setPower(1);
+        }
 
         //launch temaparary code
         launch.launch(gamepad1.right_trigger);
+
+
+        //Data
+        telemetry.addData("RPM",launch.calculateRPM());
 
         telemetry.update();
 
