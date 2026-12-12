@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Drive;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.Hardware.Intake;
 import org.firstinspires.ftc.teamcode.Hardware.Launch;
@@ -20,6 +21,7 @@ public class MainDrive extends OpMode{
     @Override
     public void init() {
         turret.init(hardwareMap);
+        turret.t.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         mecanum.init(hardwareMap);
         intake.init(hardwareMap);
         launch.init(hardwareMap);
@@ -53,6 +55,7 @@ public class MainDrive extends OpMode{
 
         //turret
         turret.test(gamepad1.a, gamepad1.b, gamepad1.y, gamepad1.x);
+        telemetry.addData("Turret_Position", turret.t.getCurrentPosition());
 
         //Data
         telemetry.addData("RPM",launch.calculateRPM());
