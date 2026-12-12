@@ -23,7 +23,7 @@ public class MainDrive extends OpMode{
         mecanum.init(hardwareMap);
         intake.init(hardwareMap);
         launch.init(hardwareMap);
-        telemetry.addData("Status", "Initialized"); 
+        telemetry.addData("Status", "Initialized");
     }
 
 
