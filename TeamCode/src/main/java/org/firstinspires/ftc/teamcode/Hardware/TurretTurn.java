@@ -6,24 +6,22 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class TurretTurn {
     public DcMotorEx t;
+    int i = 0;
 
     public void init(HardwareMap hwMap) {
         t = hwMap.get(DcMotorEx.class, "Turret");
+        t.setPower(.25);
+        t.setTargetPosition(i);
         t.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
 
-    public void test(boolean a, boolean b, boolean y, boolean x){
-        if(a){
-            t.setTargetPosition(185);
+    public void test(boolean leftD, boolean rightD){
+        if(leftD){
+            i++;
         }
-        else if(b){
-            t.setTargetPosition(370);
+        if(rightD){
+            i--;
         }
-        else if(y){
-            t.setTargetPosition(555);
-        }
-        else if(x) {
-            t.setTargetPosition(739);
-        }
+        t.setTargetPosition(i);
     }
 }

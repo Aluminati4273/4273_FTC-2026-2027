@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Launch {
     public DcMotorEx launch;
+    public int max = (1300/60)*28;
     public void init(HardwareMap hwMap) {
         launch = hwMap.get(DcMotorEx.class, "bob");
         launch.setMode(RUN_USING_ENCODER);

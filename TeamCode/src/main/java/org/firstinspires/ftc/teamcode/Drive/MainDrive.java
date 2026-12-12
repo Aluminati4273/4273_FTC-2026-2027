@@ -54,7 +54,7 @@ public class MainDrive extends OpMode{
         launch.launch(gamepad1.right_trigger);
 
         //turret
-        turret.test(gamepad1.a, gamepad1.b, gamepad1.y, gamepad1.x);
+        turret.test(gamepad1.dpad_left, gamepad1.dpad_right);
         telemetry.addData("Turret_Position", turret.t.getCurrentPosition());
 
         //Data
