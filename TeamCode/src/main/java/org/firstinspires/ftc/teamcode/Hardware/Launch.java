@@ -1,10 +1,13 @@
 package org.firstinspires.ftc.teamcode.Hardware;
+
+import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Launch {
     public DcMotorEx launch;
     public void init(HardwareMap hwMap) {
         launch = hwMap.get(DcMotorEx.class, "bob");
+        launch.setMode(RUN_USING_ENCODER);
 
     }
     public double calculateRPM(){

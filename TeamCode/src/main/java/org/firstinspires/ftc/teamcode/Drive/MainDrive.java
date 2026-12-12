@@ -7,21 +7,23 @@ import org.firstinspires.ftc.teamcode.Hardware.Intake;
 import org.firstinspires.ftc.teamcode.Hardware.Launch;
 import org.firstinspires.ftc.teamcode.Hardware.Lights.Prism.PrismAnimations;
 import org.firstinspires.ftc.teamcode.Hardware.Mecanum_Hope;
+import org.firstinspires.ftc.teamcode.Hardware.TurretTurn;
 
 @TeleOp
 public class MainDrive extends OpMode{
     Mecanum_Hope mecanum = new Mecanum_Hope();
     Intake intake = new Intake();
     Launch launch = new Launch();
+    TurretTurn turret = new TurretTurn();
 
     //Setting hardware map
     @Override
     public void init() {
+        turret.init(hardwareMap);
         mecanum.init(hardwareMap);
         intake.init(hardwareMap);
         launch.init(hardwareMap);
-        telemetry.addData("Status", "Initialized");
-
+        telemetry.addData("Status", "Initialized"); 
     }
 
 
@@ -40,7 +42,7 @@ public class MainDrive extends OpMode{
         }
 
         //intake temparary code
-        intake.intake(gamepad1.a);
+        intake.intake(gamepad1.left_trigger);
         
         if(gamepad1.a && gamepad1.b && gamepad1.x && gamepad1.y){
             launch.setPower(1);
@@ -49,6 +51,8 @@ public class MainDrive extends OpMode{
         //launch temaparary code
         launch.launch(gamepad1.right_trigger);
 
+        //turret
+        turret.test(gamepad1.a, gamepad1.b, gamepad1.y, gamepad1.x);
 
         //Data
         telemetry.addData("RPM",launch.calculateRPM());

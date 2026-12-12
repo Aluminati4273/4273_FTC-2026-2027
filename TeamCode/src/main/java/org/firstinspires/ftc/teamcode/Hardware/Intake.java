@@ -9,9 +9,7 @@ public class Intake {
         intake = hwMap.get(DcMotor.class, "james");
     }
 
-    public void intake(boolean button){
-        if(button) {
-            intake.setPower(1);
-        }
+    public void intake(double lt){
+        intake.setPower(lt);
     }
 }

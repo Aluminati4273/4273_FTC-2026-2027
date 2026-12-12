@@ -1,24 +1,24 @@
 package org.firstinspires.ftc.teamcode.Hardware;
-import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
 public class Mecanum_Hope {
 
-        public DcMotor fl;
-        public DcMotor fr;
-        public DcMotor bl;
-        public DcMotor br;
+        public DcMotorEx fl;
+        public DcMotorEx fr;
+        public DcMotorEx bl;
+        public DcMotorEx br;
         public void init(HardwareMap hwMap) {
-            fl = hwMap.get(DcMotor.class, "Front_Left");
-            fr = hwMap.get(DcMotor.class, "Front_Right");
-            bl = hwMap.get(DcMotor.class, "Back_Left");
-            br = hwMap.get(DcMotor.class, "Back_Right");
+            fl = hwMap.get(DcMotorEx.class, "Front_Left");
+            fr = hwMap.get(DcMotorEx.class, "Front_Right");
+            bl = hwMap.get(DcMotorEx.class, "Back_Left");
+            br = hwMap.get(DcMotorEx.class, "Back_Right");
 
-            fr.setDirection(DcMotor.Direction.REVERSE);
-            br.setDirection(DcMotor.Direction.REVERSE);
-            fl.setDirection(DcMotor.Direction.FORWARD);
-            bl.setDirection(DcMotor.Direction.FORWARD);
+            fr.setDirection(DcMotorEx.Direction.REVERSE);
+            br.setDirection(DcMotorEx.Direction.REVERSE);
+            fl.setDirection(DcMotorEx.Direction.FORWARD);
+            bl.setDirection(DcMotorEx.Direction.FORWARD);
         }
 
         public void playerDrive(double inputX, double inputY, double inputTurn) {
